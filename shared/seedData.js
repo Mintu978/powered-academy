@@ -125,7 +125,7 @@ export const initialCourses = [
         lessons: [
           {
             id: 'les-w1-1',
-            title: 'Lesson 1: Introduction to AI-Powered Application Development',
+            title: '1 - Project overview and setup',
             youtubeUrl: 'https://youtu.be/rh4DPoskApg?si=qwKkcg5Z7Khse16a',
             duration: '26:18',
             notes: 'Overview of AI-powered software development, how LLMs reshape full-stack architecture, and Week 1 project goals.',
@@ -142,7 +142,7 @@ export const initialCourses = [
           },
           {
             id: 'les-w1-2',
-            title: 'Lesson 2: Project Setup & Architectural Blueprint',
+            title: '2 - Building Header Component',
             youtubeUrl: 'https://youtu.be/Ej7NA3QGkbI?si=QlF9ce7PZc0iQQjE',
             duration: '24:40',
             notes: 'Scaffolding the project workspace, configuring environment variables, folder conventions, and component boundaries.',
@@ -151,7 +151,7 @@ export const initialCourses = [
           },
           {
             id: 'les-w1-3',
-            title: 'Lesson 3: Building the Responsive Navigation & Hero Banner',
+            title: '3 - Building Banner Component',
             youtubeUrl: 'https://youtu.be/SX_U3RFGnGE?si=hlGAvwfnGAuiHlKO',
             duration: '31:05',
             notes: 'Designing cinematic dark-mode headers, scroll-aware navigation bars, and dynamic featured banner layouts.',
@@ -160,7 +160,7 @@ export const initialCourses = [
           },
           {
             id: 'les-w1-4',
-            title: 'Lesson 4: Connecting Movie APIs & Data Fetching Layers',
+            title: '4 - Building card Component',
             youtubeUrl: 'https://youtu.be/hcZ0101PCv0?si=owhuhbPKBRgyWIJp',
             duration: '29:52',
             notes: 'Structuring Axios/fetch utilities, request maps, error handling, and asynchronous React hooks.',
@@ -169,7 +169,7 @@ export const initialCourses = [
           },
           {
             id: 'les-w1-5',
-            title: 'Lesson 5: Horizontal Carousels & Reusable Row Components',
+            title: '5 - Building Row and Slider Component',
             youtubeUrl: 'https://youtu.be/U37mHqoI-Cc?si=9O0s8Al40Foc47BF',
             duration: '27:14',
             notes: 'Creating performant scrollable movie rows with hover transitions, lazy images, and category labels.',
@@ -185,7 +185,7 @@ export const initialCourses = [
         lessons: [
           {
             id: 'les-w1-6',
-            title: 'Lesson 6: Embedding Video Trailers & Modal Players',
+            title: '6 - API integration',
             youtubeUrl: 'https://youtu.be/qyXcHlJLgYs?si=IbhwT-IZXFa8NF5O',
             duration: '23:45',
             notes: 'Handling click interactions, searching trailer IDs, and rendering responsive embedded video players.',
@@ -194,7 +194,7 @@ export const initialCourses = [
           },
           {
             id: 'les-w1-7',
-            title: 'Lesson 7: AI-Assisted Debugging & Code Refactoring',
+            title: '7 - Building Footer Component',
             youtubeUrl: 'https://youtu.be/eR-dBd8ay1Y?si=UGInSXE0zKMDAcCD',
             duration: '33:20',
             notes: 'Using AI coding assistants effectively to spot edge cases, improve modularity, and accelerate UI polish.',
@@ -203,7 +203,7 @@ export const initialCourses = [
           },
           {
             id: 'les-w1-8',
-            title: 'Lesson 8: Practice Exercises & Feature Extensions',
+            title: '8 - Deployment',
             youtubeUrl: 'https://youtu.be/X_i79UIeke8?si=0Ao06rac9RifHe8o',
             duration: '28:11',
             notes: 'Walkthrough of the Netflix Clone practice exercises to reinforce component state and API design.',
@@ -220,7 +220,7 @@ export const initialCourses = [
           },
           {
             id: 'les-w1-9',
-            title: 'Lesson 9: Production Build & Cloud Deployment',
+            title: '9 - Possible AI Integration',
             youtubeUrl: 'https://youtu.be/ZjduqrCGHnQ?si=SzR_GawqoKU0wd4u',
             duration: '21:55',
             notes: 'Optimizing assets, configuring build scripts, setting production environment variables, and deploying live.',
@@ -275,7 +275,7 @@ export const initialCourses = [
         lessons: [
           {
             id: 'les-w2-b1',
-            title: 'Backend 1: AI Chatbot Architecture & API Overview',
+            title: '1 - App Introduction and Goal',
             youtubeUrl: 'https://youtu.be/gE0iCN2z7Os?si=4xEUJiwtpGdo0Irk',
             duration: '29:10',
             notes: 'High-level system design for conversational AI backends: client → API gateway → prompt builder → LLM provider → storage.',
@@ -292,7 +292,7 @@ export const initialCourses = [
           },
           {
             id: 'les-w2-b2',
-            title: 'Backend 2: Server Setup, Middleware & Database Schema',
+            title: '2 - Initial Backend Setup',
             youtubeUrl: 'https://youtu.be/VpJE-R9xtsY?si=srfsZbaBncyWr_j9',
             duration: '32:25',
             notes: 'Setting up Express, CORS, environment configuration, and normalized tables for chats and message history.',
@@ -301,7 +301,7 @@ export const initialCourses = [
           },
           {
             id: 'les-w2-b3',
-            title: 'Backend 3: Creating Conversations & Message Endpoints',
+            title: '3 - Database Setup',
             youtubeUrl: 'https://youtu.be/rJNa2ROpj5c?si=um_lyvpb9m8qJtUJ',
             duration: '36:14',
             notes: 'Implementing POST/GET/DELETE endpoints for conversation lifecycle and message persistence.',
@@ -310,7 +310,7 @@ export const initialCourses = [
           },
           {
             id: 'les-w2-b4',
-            title: 'Backend 4: Integrating the LLM Completion API',
+            title: '4 - Folder Structure & Server Refactoring',
             youtubeUrl: 'https://youtu.be/6_12GVBkse8?si=HjEjWN-bjOkQBnFM',
             duration: '38:05',
             notes: 'Connecting your backend securely to an LLM SDK, passing system instructions, temperature, and message history arrays.',
@@ -319,7 +319,7 @@ export const initialCourses = [
           },
           {
             id: 'les-w2-b5',
-            title: 'Backend 5: Context Window Management & Error Handling',
+            title: '5 - Preparing the POST Request API',
             youtubeUrl: 'https://youtu.be/7-xsu91SisY?si=hRsmNIzSujGSoW26',
             duration: '27:48',
             notes: 'Handling token budgets, retries, invalid prompts, and structured JSON error responses gracefully.',
@@ -328,7 +328,7 @@ export const initialCourses = [
           },
           {
             id: 'les-w2-b6',
-            title: 'Backend 6: Testing Endpoints & Preparing Frontend Contract',
+            title: '6 - Preparing the GET Request API',
             youtubeUrl: 'https://youtu.be/x2yIM5LJr_M?si=2ahFMm_s8Q2Qrhoq',
             duration: '25:30',
             notes: 'Verifying every endpoint against the official API documentation PDF using Postman/Thunder Client.',
@@ -362,7 +362,7 @@ export const initialCourses = [
           },
           {
             id: 'les-w2-f3',
-            title: 'Frontend 3: Wiring Frontend Services to Backend API',
+            title: '3 - Setup Header Component',
             youtubeUrl: 'https://youtu.be/xvm1z7hX3hQ?si=3WjnQN8_UQ_LjSmx',
             duration: '29:55',
             notes: 'Connecting React components to the Express chat API with clean async service helpers and toast feedback.',
@@ -371,7 +371,7 @@ export const initialCourses = [
           },
           {
             id: 'les-w2-f4',
-            title: 'Frontend 4: Rendering Markdown & Code Blocks',
+            title: '4 - Setup Message List Component & Axios',
             youtubeUrl: 'https://youtu.be/Z5icKM59qKk?si=3w0Wx-ll6k1ZPePO',
             duration: '26:18',
             notes: 'Polishing assistant replies with formatted prose, syntax-styled code blocks, and copy buttons.',
@@ -380,7 +380,7 @@ export const initialCourses = [
           },
           {
             id: 'les-w2-f5',
-            title: 'Frontend 5: Conversation Rename, Delete & History UX',
+            title: '5 - Setup Individual Chat Component',
             youtubeUrl: 'https://youtu.be/pR_uqCb8vVI?si=EuTqnTDvJjhHW-UU',
             duration: '24:05',
             notes: 'Adding full chat management polish and responsive mobile drawer navigation.',
@@ -389,7 +389,7 @@ export const initialCourses = [
           },
           {
             id: 'les-w2-f6',
-            title: 'Frontend 6: Practice Exercises & Deployment Checklist',
+            title: '6 - Setup Chat Input Component',
             youtubeUrl: 'https://youtu.be/rzXhtl59GzE?si=Ef2X254UFIr5tIn7',
             duration: '22:48',
             notes: 'Wrapping up Week 2 with guided practice challenges and full-stack deployment tips.',
@@ -452,7 +452,7 @@ export const initialCourses = [
         lessons: [
           {
             id: 'les-w3-1',
-            title: 'AI-Powered Forum Overview & System Design',
+            title: '1 - Final Result Walkthrough and Live Demo',
             youtubeUrl: 'https://youtu.be/yi6dJ8-RLZQ?si=whm1gTx0uYZdsK3k',
             duration: '30:15',
             notes: 'Walkthrough of the AI-Powered Forum architecture, live demo link, GitHub repo, database design diagram, and JWT authentication flow.',

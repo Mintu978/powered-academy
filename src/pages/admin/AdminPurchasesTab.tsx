@@ -18,10 +18,7 @@ export function AdminPurchasesTab() {
     const q = search.trim().toLowerCase();
     return purchaseRequests.filter((pr) => {
       if (statusFilter !== 'All' && pr.status !== statusFilter) return false;
-      if (q) {
-        const hay = `${pr.userName} ${pr.userEmail} ${pr.courseTitle} ${pr.txRef}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
+      if (q && !`${pr.userName} ${pr.userEmail} ${pr.courseTitle} ${pr.txRef}`.toLowerCase().includes(q)) return false;
       return true;
     });
   }, [purchaseRequests, statusFilter, search]);
@@ -71,10 +68,10 @@ export function AdminPurchasesTab() {
         body: JSON.stringify({ channel: 'Admin re-verify' }),
       });
       await refresh();
-      notify(res.verified ? `Chapa reference ${pr.txRef} verified!` : 'Transaction not yet confirmed.', res.verified ? 'success' : 'error');
+      notify(res.verified ? `Chapa ref ${pr.txRef} verified!` : 'Not confirmed yet.', res.verified ? 'success' : 'error');
       setInspecting(res.purchaseRequest);
     } catch (err: any) {
-      notify(err.message || 'Chapa verify failed', 'error');
+      notify(err.message || 'Verify failed', 'error');
     } finally {
       setBusyId(null);
     }
@@ -88,118 +85,75 @@ export function AdminPurchasesTab() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 className="font-display text-2xl font-bold text-white">Purchase Requests</h2>
-          <p className="text-sm text-slate-400">Review Chapa references and manual receipts. One-click approve unlocks course access immediately.</p>
-        </div>
-      </div>
-
-      {/* Filters */}
+    <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center justify-between">
         <div className="flex flex-wrap gap-2">
           {(['All', 'Pending', 'Approved', 'Rejected'] as const).map((st) => (
             <button
               key={st}
               onClick={() => setStatusFilter(st)}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors ${
-                statusFilter === st
-                  ? 'bg-indigo-600 text-white'
-                  : 'border border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-700'
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
+                statusFilter === st ? 'bg-[#E6842A] text-white' : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
               }`}
             >
               {st}
-              <span className={`rounded-full px-1.5 py-0.5 text-[10px] ${statusFilter === st ? 'bg-white/20' : 'bg-slate-800 text-slate-400'}`}>
+              <span className={`rounded-full px-1.5 py-0.5 text-[10px] ${statusFilter === st ? 'bg-white/25' : 'bg-slate-100 text-slate-500'}`}>
                 {counts[st]}
               </span>
             </button>
           ))}
         </div>
-
         <div className="relative w-full sm:w-72">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
-          <input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search student, txRef, course..."
-            className="w-full rounded-xl border border-slate-700 bg-slate-950/70 py-2 pl-9 pr-3 text-xs text-white focus:border-indigo-500 focus:outline-none"
-          />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search student, txRef, course..." className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-3 text-xs text-slate-800 focus:border-[#E6842A] focus:outline-none" />
         </div>
       </div>
 
-      {/* Table */}
-      <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/50">
+      <div className="ev-card overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-slate-800 bg-slate-950/60 text-xs uppercase tracking-wider text-slate-400">
+          <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
             <tr>
-              <th className="px-4 py-3.5">Student</th>
-              <th className="px-4 py-3.5">Course</th>
-              <th className="px-4 py-3.5">Method & Ref</th>
-              <th className="px-4 py-3.5">Amount</th>
-              <th className="px-4 py-3.5">Status</th>
-              <th className="px-4 py-3.5">Date</th>
-              <th className="px-4 py-3.5 text-right">Actions</th>
+              <th className="px-4 py-3">Student</th>
+              <th className="px-4 py-3">Course</th>
+              <th className="px-4 py-3">Method & Ref</th>
+              <th className="px-4 py-3">Amount</th>
+              <th className="px-4 py-3">Status</th>
+              <th className="px-4 py-3">Date</th>
+              <th className="px-4 py-3 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800/70">
+          <tbody className="divide-y divide-slate-100">
             {filtered.length === 0 ? (
-              <tr>
-                <td colSpan={7} className="px-4 py-12 text-center text-sm text-slate-400">
-                  No purchase requests found.
-                </td>
-              </tr>
+              <tr><td colSpan={7} className="px-4 py-12 text-center text-sm text-slate-500">No purchase requests found.</td></tr>
             ) : (
               filtered.map((pr) => (
-                <tr key={pr.id} className="hover:bg-slate-800/25">
-                  <td className="px-4 py-3.5">
-                    <p className="font-medium text-white text-xs">{pr.userName}</p>
-                    <p className="text-[11px] text-slate-400">{pr.userEmail}</p>
+                <tr key={pr.id} className="hover:bg-slate-50/70">
+                  <td className="px-4 py-3">
+                    <p className="font-bold text-slate-900 text-xs">{pr.userName}</p>
+                    <p className="text-[11px] text-slate-500">{pr.userEmail}</p>
                   </td>
-                  <td className="px-4 py-3.5 text-xs text-slate-200 max-w-[200px] truncate">{pr.courseTitle}</td>
-                  <td className="px-4 py-3.5">
-                    <p className="text-[11px] uppercase font-semibold text-slate-400">
+                  <td className="px-4 py-3 text-xs text-slate-700 max-w-[190px] truncate">{pr.courseTitle}</td>
+                  <td className="px-4 py-3">
+                    <p className="text-[10.5px] uppercase font-bold text-slate-500">
                       {pr.paymentMethod.replace('_', ' ')}
-                      {pr.chapaVerified && <span className="ml-1.5 text-emerald-400">• Verified</span>}
+                      {pr.chapaVerified && <span className="ml-1 text-emerald-600">• Verified</span>}
                     </p>
-                    <p className="font-mono text-xs text-indigo-300">{pr.txRef}</p>
+                    <p className="font-mono text-xs text-[#2563EB]">{pr.txRef}</p>
                   </td>
-                  <td className="px-4 py-3.5 font-semibold text-white text-xs whitespace-nowrap">
-                    {formatCurrency(pr.finalAmount, pr.currency)}
-                    {pr.couponCode && <span className="block text-[10px] text-emerald-400">{pr.couponCode}</span>}
-                  </td>
-                  <td className="px-4 py-3.5"><StatusBadge status={pr.status} /></td>
-                  <td className="px-4 py-3.5 text-[11px] text-slate-400 whitespace-nowrap">{formatDateTime(pr.createdAt)}</td>
-                  <td className="px-4 py-3.5 text-right whitespace-nowrap">
+                  <td className="px-4 py-3 font-bold text-slate-900 text-xs whitespace-nowrap">{formatCurrency(pr.finalAmount, pr.currency)}</td>
+                  <td className="px-4 py-3"><StatusBadge status={pr.status} /></td>
+                  <td className="px-4 py-3 text-[11px] text-slate-500 whitespace-nowrap">{formatDateTime(pr.createdAt)}</td>
+                  <td className="px-4 py-3 text-right whitespace-nowrap">
                     <div className="inline-flex items-center gap-1.5">
-                      <button
-                        onClick={() => setInspecting(pr)}
-                        className="rounded-lg border border-slate-700 bg-slate-800 p-1.5 text-slate-300 hover:text-white"
-                        title="View payment proof"
-                      >
-                        <Eye className="h-3.5 w-3.5" />
-                      </button>
+                      <button onClick={() => setInspecting(pr)} className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-600 hover:text-slate-900" title="View proof"><Eye className="h-3.5 w-3.5" /></button>
                       {pr.status !== 'Approved' && (
-                        <button
-                          onClick={() => handleApprove(pr)}
-                          disabled={busyId === pr.id}
-                          className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 disabled:opacity-50"
-                        >
-                          <CheckCircle2 className="h-3.5 w-3.5" />
-                          Approve
+                        <button onClick={() => handleApprove(pr)} disabled={busyId === pr.id} className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 disabled:opacity-50">
+                          <CheckCircle2 className="h-3.5 w-3.5" /> Approve
                         </button>
                       )}
                       {pr.status === 'Pending' && (
-                        <button
-                          onClick={() => {
-                            setRejecting(pr);
-                            setRejectNote('');
-                          }}
-                          disabled={busyId === pr.id}
-                          className="inline-flex items-center gap-1 rounded-lg border border-rose-500/40 bg-rose-500/10 px-2.5 py-1.5 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 disabled:opacity-50"
-                        >
-                          <XCircle className="h-3.5 w-3.5" />
-                          Reject
+                        <button onClick={() => { setRejecting(pr); setRejectNote(''); }} className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100">
+                          <XCircle className="h-3.5 w-3.5" /> Reject
                         </button>
                       )}
                     </div>
@@ -211,110 +165,55 @@ export function AdminPurchasesTab() {
         </table>
       </div>
 
-      {/* Inspect Proof Modal */}
       {inspecting && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm" onClick={() => setInspecting(null)}>
-          <div className="w-full max-w-lg rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl space-y-5" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs" onClick={() => setInspecting(null)}>
+          <div className="ev-card w-full max-w-lg p-6 space-y-4 shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-start justify-between">
               <div>
-                <h3 className="font-display text-lg font-bold text-white">Payment Proof Details</h3>
-                <p className="font-mono text-xs text-indigo-300">{inspecting.txRef}</p>
+                <h3 className="font-display text-lg font-bold text-slate-900">Payment Proof Details</h3>
+                <p className="font-mono text-xs text-[#2563EB]">{inspecting.txRef}</p>
               </div>
-              <button onClick={() => setInspecting(null)} className="text-slate-400 hover:text-white"><X className="h-5 w-5" /></button>
+              <button onClick={() => setInspecting(null)} className="text-slate-400 hover:text-slate-700"><X className="h-5 w-5" /></button>
             </div>
-
-            <div className="grid grid-cols-2 gap-3 rounded-xl border border-slate-800 bg-slate-950/60 p-4 text-xs">
-              <div><span className="text-slate-500 block">Student</span><strong className="text-white">{inspecting.userName}</strong></div>
-              <div><span className="text-slate-500 block">Status</span><StatusBadge status={inspecting.status} /></div>
-              <div><span className="text-slate-500 block">Course</span><strong className="text-white">{inspecting.courseTitle}</strong></div>
-              <div><span className="text-slate-500 block">Amount</span><strong className="text-emerald-300">{formatCurrency(inspecting.finalAmount, inspecting.currency)}</strong></div>
-              <div><span className="text-slate-500 block">Method</span><span className="text-slate-200 uppercase">{inspecting.paymentMethod.replace('_', ' ')}</span></div>
-              <div><span className="text-slate-500 block">Sender Name</span><span className="text-slate-200">{inspecting.senderName || inspecting.userName}</span></div>
+            <div className="grid grid-cols-2 gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs">
+              <div><span className="text-slate-400 block">Student</span><strong className="text-slate-900">{inspecting.userName}</strong></div>
+              <div><span className="text-slate-400 block">Status</span><StatusBadge status={inspecting.status} /></div>
+              <div><span className="text-slate-400 block">Course</span><strong className="text-slate-900">{inspecting.courseTitle}</strong></div>
+              <div><span className="text-slate-400 block">Amount</span><strong className="text-emerald-700">{formatCurrency(inspecting.finalAmount, inspecting.currency)}</strong></div>
             </div>
-
-            {inspecting.proofNote && (
-              <div className="text-xs text-slate-300 bg-slate-950/40 rounded-xl p-3 border border-slate-800">
-                <span className="font-semibold text-slate-400 block mb-1">Proof / Verification Note:</span>
-                {inspecting.proofNote}
-              </div>
-            )}
-
+            {inspecting.proofNote && <p className="text-xs text-slate-600 rounded-lg border border-slate-200 p-3 bg-white">{inspecting.proofNote}</p>}
             {inspecting.receiptUrl && (
-              <div className="space-y-2">
-                <p className="text-xs font-semibold text-slate-300">Uploaded Receipt:</p>
-                {inspecting.receiptUrl.endsWith('.pdf') ? (
-                  <a href={inspecting.receiptUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs text-indigo-400 underline">
-                    <ExternalLink className="h-3.5 w-3.5" />
-                    Open PDF Receipt
-                  </a>
-                ) : (
-                  <img src={inspecting.receiptUrl} alt="Payment receipt" className="max-h-64 w-full rounded-xl border border-slate-700 object-contain bg-black" />
-                )}
-              </div>
+              inspecting.receiptUrl.endsWith('.pdf') ? (
+                <a href={inspecting.receiptUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs font-bold text-[#D4731A] underline"><ExternalLink className="h-3.5 w-3.5" /> Open PDF Receipt</a>
+              ) : (
+                <img src={inspecting.receiptUrl} alt="Receipt" className="max-h-60 w-full rounded-xl border border-slate-200 object-contain bg-slate-50" />
+              )
             )}
-
-            <div className="flex flex-wrap gap-2.5 pt-2">
+            <div className="flex flex-wrap gap-2 pt-2">
               {inspecting.paymentMethod === 'chapa' && (
-                <button
-                  onClick={() => handleVerifyChapa(inspecting)}
-                  disabled={busyId === inspecting.id}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20"
-                >
-                  <ShieldCheck className="h-4 w-4" />
-                  Verify Chapa Ref
+                <button onClick={() => handleVerifyChapa(inspecting)} className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-700">
+                  <ShieldCheck className="h-4 w-4" /> Verify Chapa Ref
                 </button>
               )}
               {inspecting.status !== 'Approved' && (
-                <button
-                  onClick={() => handleApprove(inspecting)}
-                  disabled={busyId === inspecting.id}
-                  className="flex-1 rounded-xl bg-emerald-600 py-2.5 text-xs font-bold text-white hover:bg-emerald-500"
-                >
-                  Approve & Unlock Course
-                </button>
+                <button onClick={() => handleApprove(inspecting)} className="flex-1 rounded-lg bg-emerald-600 py-2 text-xs font-bold text-white hover:bg-emerald-700">Approve & Unlock</button>
               )}
               {inspecting.status === 'Pending' && (
-                <button
-                  onClick={() => {
-                    setRejecting(inspecting);
-                    setRejectNote('');
-                  }}
-                  className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-xs font-semibold text-rose-300 hover:bg-rose-500/20"
-                >
-                  Reject
-                </button>
+                <button onClick={() => { setRejecting(inspecting); setRejectNote(''); }} className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-bold text-rose-700">Reject</button>
               )}
             </div>
           </div>
         </div>
       )}
 
-      {/* Reject Reason Modal */}
       {rejecting && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl space-y-4">
-            <h3 className="font-display text-lg font-bold text-white">Reject Purchase Request</h3>
-            <p className="text-xs text-slate-400">
-              Add an optional reason note shown to <strong>{rejecting.userName}</strong> in their dashboard.
-            </p>
-            <textarea
-              rows={3}
-              value={rejectNote}
-              onChange={(e) => setRejectNote(e.target.value)}
-              placeholder="e.g. Transaction reference did not match our Telebirr statement."
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-sm text-white focus:border-rose-500 focus:outline-none"
-            />
-            <div className="flex gap-2.5 justify-end">
-              <button onClick={() => setRejecting(null)} className="rounded-xl border border-slate-700 px-4 py-2 text-xs font-semibold text-slate-300">
-                Cancel
-              </button>
-              <button
-                onClick={handleReject}
-                disabled={busyId === rejecting.id}
-                className="rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-500"
-              >
-                Confirm Reject
-              </button>
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs">
+          <div className="ev-card w-full max-w-md p-6 space-y-4 shadow-2xl">
+            <h3 className="font-display text-lg font-bold text-slate-900">Reject Purchase Request</h3>
+            <textarea rows={3} value={rejectNote} onChange={(e) => setRejectNote(e.target.value)} placeholder="Optional reason shown to student..." className="w-full rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900 focus:border-rose-500 focus:outline-none" />
+            <div className="flex gap-2 justify-end">
+              <button onClick={() => setRejecting(null)} className="rounded-lg border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600">Cancel</button>
+              <button onClick={handleReject} className="rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700">Confirm Reject</button>
             </div>
           </div>
         </div>

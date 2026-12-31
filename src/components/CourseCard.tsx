@@ -33,99 +33,102 @@ export function CourseCard({ course }: { course: Course }) {
   };
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-800/80 bg-slate-900/50 transition-all duration-300 hover:-translate-y-1 hover:border-indigo-500/40 hover:shadow-2xl hover:shadow-indigo-950/40">
-      <Link to={`/courses/${course.slug}`} className="relative aspect-video overflow-hidden bg-slate-950">
+    <article className="group ev-card flex flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F0B27A] hover:shadow-md">
+      <Link to={`/courses/${course.slug}`} className="relative aspect-video overflow-hidden bg-slate-100">
         <img
           src={course.thumbnailUrl}
           alt={course.title}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           loading="lazy"
           onError={(e) => {
             (e.target as HTMLImageElement).src =
               'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80';
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent" />
-        <div className="absolute left-3 top-3 flex items-center gap-2">
-          <span className="rounded-md bg-slate-950/85 px-2.5 py-1 text-[11px] font-semibold text-indigo-300 backdrop-blur-sm border border-indigo-500/25">
+        <div className="absolute left-2.5 top-2.5 flex items-center gap-1.5">
+          <span className="rounded-md bg-white/95 px-2 py-0.5 text-[10.5px] font-bold text-[#2563EB] shadow-sm">
             {course.category}
           </span>
-          <span className="rounded-md bg-slate-950/85 px-2 py-1 text-[11px] font-medium text-slate-200 backdrop-blur-sm border border-slate-700/70">
+          <span className="rounded-md bg-slate-900/80 px-2 py-0.5 text-[10.5px] font-semibold text-white">
             {course.level}
           </span>
         </div>
         {price.discountPercent > 0 && !price.isFree && (
-          <span className="absolute right-3 top-3 rounded-md bg-emerald-500 px-2 py-0.5 text-[11px] font-bold text-slate-950">
+          <span className="absolute right-2.5 top-2.5 rounded-md bg-[#E6842A] px-2 py-0.5 text-[10.5px] font-bold text-white shadow-sm">
             -{price.discountPercent}%
           </span>
         )}
-        <div className="absolute bottom-3 left-3 flex items-center gap-1.5 text-xs font-medium text-amber-300">
-          <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-          <span>{course.rating.toFixed(1)}</span>
-          <span className="text-slate-400">({course.reviewsCount})</span>
-        </div>
       </Link>
 
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-4">
+        <div className="flex items-center justify-between gap-2 mb-1.5">
+          <span className="text-[11px] font-medium text-slate-500">{course.instructor.name}</span>
+          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-600">
+            <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+            {course.rating.toFixed(1)}
+          </span>
+        </div>
+
         <Link to={`/courses/${course.slug}`}>
-          <h3 className="font-display text-lg font-bold leading-snug text-white group-hover:text-indigo-300 transition-colors line-clamp-2">
+          <h3 className="font-display text-[15.5px] font-bold leading-snug text-slate-900 group-hover:text-[#D4731A] transition-colors line-clamp-2">
             {course.title}
           </h3>
         </Link>
-        <p className="mt-2 text-xs font-medium text-slate-400">by {course.instructor.name}</p>
 
-        <div className="mt-4 flex items-center gap-4 text-xs text-slate-400">
-          <span className="inline-flex items-center gap-1.5">
-            <BookOpen className="h-3.5 w-3.5 text-indigo-400" />
+        <div className="mt-3 flex items-center gap-4 text-[11.5px] text-slate-500">
+          <span className="inline-flex items-center gap-1">
+            <BookOpen className="h-3.5 w-3.5 text-[#E6842A]" />
             {lessonsCount} lessons
           </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Clock className="h-3.5 w-3.5 text-indigo-400" />
+          <span className="inline-flex items-center gap-1">
+            <Clock className="h-3.5 w-3.5 text-slate-400" />
             {duration}
           </span>
         </div>
 
-        <div className="mt-auto pt-5">
-          <div className="flex items-baseline justify-between border-t border-slate-800/80 pt-4">
-            <div className="flex items-baseline gap-2">
-              <span className={`font-display text-lg font-bold ${price.isFree ? 'text-emerald-400' : 'text-white'}`}>
+        <div className="mt-auto pt-4">
+          <div className="flex items-baseline justify-between border-t border-slate-100 pt-3">
+            <div className="flex items-baseline gap-1.5">
+              <span className={`font-display text-base font-extrabold ${price.isFree ? 'text-emerald-600' : 'text-slate-900'}`}>
                 {formatCurrency(price.final, currency)}
               </span>
               {price.discountPercent > 0 && !price.isFree && (
-                <span className="text-xs text-slate-500 line-through">
+                <span className="text-[11px] text-slate-400 line-through">
                   {formatCurrency(price.base, currency)}
                 </span>
               )}
             </div>
             {pending && !enrolled && (
-              <span className="text-[11px] font-medium text-amber-400">Pending approval</span>
+              <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-700 border border-amber-200">
+                Pending
+              </span>
             )}
           </div>
 
-          <div className="mt-3.5 grid grid-cols-2 gap-2.5">
+          <div className="mt-3 grid grid-cols-2 gap-2">
             <Link
               to={`/courses/${course.slug}`}
-              className="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-800/60 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition-colors"
+              className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-semibold text-slate-700 hover:border-slate-300 hover:bg-slate-100 transition-colors"
             >
               View Course
             </Link>
             <button
               onClick={handleBuy}
-              className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition-colors ${
+              className={`inline-flex items-center justify-center gap-1 rounded-lg px-2.5 py-2 text-xs font-bold text-white transition-colors ${
                 enrolled
-                  ? 'bg-emerald-600 text-white hover:bg-emerald-500'
-                  : 'bg-indigo-600 text-white hover:bg-indigo-500'
+                  ? 'bg-emerald-600 hover:bg-emerald-700'
+                  : 'bg-[#E6842A] hover:bg-[#D4731A]'
               }`}
             >
               {enrolled ? (
                 <>
                   <CheckCircle2 className="h-3.5 w-3.5" />
-                  Continue
+                  Open
                 </>
               ) : price.isFree ? (
                 <>
-                  <Play className="h-3.5 w-3.5" />
-                  Enroll Free
+                  <Play className="h-3 w-3" />
+                  Start Free
                 </>
               ) : (
                 'Buy Now'

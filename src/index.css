@@ -2,23 +2,29 @@
 
 @theme {
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --color-brand-orange: #E6842A;
+  --color-brand-orange-hover: #D4731A;
+  --color-brand-peach: #FCE4C8;
+  --color-brand-peach-hover: #F9D8B2;
+  --color-brand-sky: #EBF5FF;
+  --color-brand-sky-text: #2563EB;
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #07090f;
+  background-color: #F7F8FA;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: #07090f;
-  color: #f1f5f9;
+  background-color: #F7F8FA;
+  color: #1F2937;
   min-height: 100vh;
 }
 
@@ -26,43 +32,51 @@ h1, h2, h3, .font-display {
   font-family: var(--font-display);
 }
 
-/* Custom sleek dark scrollbars */
+/* Crisp subtle scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0f19;
+  background: #F1F5F9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1f2937;
+  background: #CBD5E1;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #94A3B8;
 }
 
-/* Subtle dot/grid background accents */
-.bg-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
-  background-size: 40px 40px;
+.ev-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
-.glass-panel {
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(148, 163, 184, 0.12);
+.ev-week-header {
+  background: #FCE4C8;
+  color: #1F2937;
+  transition: background-color 150ms ease;
+}
+
+.ev-week-header:hover {
+  background: #F9D8B2;
+}
+
+.ev-pill-sky {
+  background: #EBF5FF;
+  color: #2563EB;
 }
 
 @media print {
   body {
-    background: #ffffff !important;
-    color: #0f172a !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
   }
   .no-print {
     display: none !important;

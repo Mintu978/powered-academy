@@ -11,29 +11,29 @@ export function ToastContainer() {
       {toasts.map((t) => {
         const icon =
           t.type === 'success' ? (
-            <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0" />
+            <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" />
           ) : t.type === 'error' ? (
-            <AlertCircle className="h-5 w-5 text-rose-400 shrink-0" />
+            <AlertCircle className="h-5 w-5 text-rose-600 shrink-0" />
           ) : (
-            <Info className="h-5 w-5 text-indigo-400 shrink-0" />
+            <Info className="h-5 w-5 text-[#E6842A] shrink-0" />
           );
         const border =
           t.type === 'success'
-            ? 'border-emerald-500/30 bg-slate-900/95'
+            ? 'border-emerald-200 bg-white'
             : t.type === 'error'
-              ? 'border-rose-500/30 bg-slate-900/95'
-              : 'border-indigo-500/30 bg-slate-900/95';
+              ? 'border-rose-200 bg-white'
+              : 'border-[#F3D5B5] bg-white';
 
         return (
           <div
             key={t.id}
-            className={`pointer-events-auto flex items-start gap-3 rounded-xl border p-3.5 shadow-2xl backdrop-blur-md transition-all ${border}`}
+            className={`pointer-events-auto flex items-start gap-3 rounded-xl border p-3.5 shadow-lg transition-all ${border}`}
           >
             {icon}
-            <p className="text-sm text-slate-100 flex-1 leading-snug">{t.text}</p>
+            <p className="text-sm font-medium text-slate-800 flex-1 leading-snug">{t.text}</p>
             <button
               onClick={() => dismissToast(t.id)}
-              className="text-slate-400 hover:text-white transition-colors"
+              className="text-slate-400 hover:text-slate-700 transition-colors"
               aria-label="Dismiss notification"
             >
               <X className="h-4 w-4" />
