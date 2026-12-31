@@ -20,7 +20,7 @@ fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
 const JWT_SECRET = process.env.JWT_SECRET || 'ai-powered-academy-dev-secret-change-me';
-const APP_URL = process.env.APP_URL || 'http://localhost:5173';
+const APP_URL = process.env.APP_URL || process.env.RENDER_EXTERNAL_URL || 'http://localhost:5173';
 
 // Capture raw body for Chapa webhook HMAC signature verification
 app.use(
@@ -919,8 +919,8 @@ if (fs.existsSync(DIST_DIR)) {
 
 // Initialize DB & start
 loadDb();
-app.listen(PORT, () => {
-  console.log(`🚀 AI Powered Academy API running at http://localhost:${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`🚀 AI Powered Academy API running at ${APP_URL} (port ${PORT})`);
   console.log(`   Chapa Gateway: ${isRealChapaKey(process.env.CHAPA_SECRET_KEY) ? 'LIVE/REAL KEY' : 'TEST STUB MODE'}`);
   console.log(`   Gemini AI:     ${isRealGeminiKey(process.env.GEMINI_API_KEY) ? 'LIVE GEMINI API' : 'LOCAL STUDY COACH FALLBACK'}`);
 });
