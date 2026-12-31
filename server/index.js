@@ -21,6 +21,16 @@ const app = express();
 const PORT = Number(process.env.PORT || 4000);
 const JWT_SECRET = process.env.JWT_SECRET || 'ai-powered-academy-dev-secret-change-me';
 const APP_URL = process.env.APP_URL || process.env.RENDER_EXTERNAL_URL || 'http://localhost:5173';
+const ADMIN_EMAILS = new Set(
+  (process.env.ADMIN_EMAILS || 'admin@aipowered.academy,randomuse978@gmail.com')
+    .split(',')
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean)
+);
+
+function isAdminEmail(email) {
+  return Boolean(email && ADMIN_EMAILS.has(String(email).trim().toLowerCase()));
+}
 
 // Capture raw body for Chapa webhook HMAC signature verification
 app.use(
@@ -75,7 +85,12 @@ function getAuthUser(req) {
   try {
     const payload = jwt.verify(header.slice(7), JWT_SECRET);
     const db = loadDb();
-    return db.users.find((u) => u.id === payload.sub) || null;
+    const user = db.users.find((u) => u.id === payload.sub) || null;
+    if (user && isAdminEmail(user.email) && user.role !== 'admin') {
+      user.role = 'admin';
+      saveDb(db);
+    }
+    return user;
   } catch {
     return null;
   }
@@ -229,14 +244,19 @@ app.post('/api/auth/register', (req, res) => {
     name: String(name).trim(),
     email: normalizedEmail,
     phone: phone ? String(phone).trim() : '',
-    role: 'student',
+    role: isAdminEmail(normalizedEmail) ? 'admin' : 'student',
     status: 'active',
-    avatarUrl: `https://ui-avatars.com/api/?name=${encodeURIComponent(String(name).trim())}&background=6366f1&color=fff&size=200`,
+    avatarUrl: `https://ui-avatars.com/api/?name=${encodeURIComponent(String(name).trim())}&background=E6842A&color=fff&size=200`,
     passwordHash: bcrypt.hashSync(String(password), 10),
     createdAt: new Date().toISOString(),
   };
   db.users.push(newUser);
-  addActivity(db, 'user', `New student registered: ${newUser.name}`, newUser.name);
+  addActivity(
+    db,
+    'user',
+    `New ${newUser.role} registered: ${newUser.name}`,
+    newUser.name
+  );
   saveDb(db);
   const token = signToken(newUser);
   res.status(201).json({ token, user: sanitizeUser(newUser) });
@@ -254,6 +274,10 @@ app.post('/api/auth/login', (req, res) => {
   }
   if (user.status === 'suspended') {
     return res.status(403).json({ error: 'Your account is suspended. Contact academy admin.' });
+  }
+  if (isAdminEmail(user.email) && user.role !== 'admin') {
+    user.role = 'admin';
+    saveDb(db);
   }
   const token = signToken(user);
   res.json({ token, user: sanitizeUser(user) });

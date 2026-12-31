@@ -12,6 +12,8 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      - key: ADMIN_EMAILS
+        value: admin@aipowered.academy,randomuse978@gmail.com
       - key: JWT_SECRET
         generateValue: true
       - key: CHAPA_MODE
